@@ -8,10 +8,8 @@ namespace GymManagementSystem.Contexts
 {
     public class GymManagementSystemDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("Server = .; Database = GymManagementSystem; Trusted_Connection = True; TrustServerCertificate = True");
-        }
+    
+        public GymManagementSystemDbContext(DbContextOptions<GymManagementSystemDbContext> options) : base(options) { }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

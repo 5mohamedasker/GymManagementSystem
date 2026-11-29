@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<Plan>
+﻿@model IEnumerable<PlanViewModel>
 
 @{
     ViewData["Title"] = "Plans";
@@ -7,7 +6,6 @@
 
 
 
-<!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
 <main class="content">
 
     <div class="page-head">
@@ -24,7 +22,6 @@
 
     @if (!Model.Any())
     {
-        <!-- It's visible here only so you can see the design. -->
         <div class="card-r empty" style="margin-top:22px">
             <div class="empty-icon"><i class="bi bi-tags"></i></div>
             <h3>No plans found</h3>
@@ -71,7 +68,6 @@
     }
 
 </main>
-<!-- ================== END PAGE CONTENT ================== -->
 
   
 
