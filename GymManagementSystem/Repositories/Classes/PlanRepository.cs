@@ -21,7 +21,7 @@ namespace GymManagementSystem.Repositories.Classes
 
         public async Task<Plan?> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            return await _context.Plans.FindAsync(id, ct);
+            return await _context.Plans.FindAsync([id], ct);
 
         }
 
