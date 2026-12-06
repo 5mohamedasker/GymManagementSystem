@@ -1,6 +1,7 @@
 ﻿using GymManagementSystem.services.Interfaces;
 using GymManagementSystem.ViewModels.Members;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.Net.WebSockets;
 
 namespace GymManagementSystem.Controllers
@@ -53,6 +54,70 @@ namespace GymManagementSystem.Controllers
                 return View(createMemberViewModel);
             }
             TempData["SuccessMessage"] = "Member Created Successfully";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            
+            return View(member);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel updateMemberViewModel, CancellationToken ct = default)
+        {
+            if(!ModelState.IsValid)
+            {
+                ModelState.AddModelError(string.Empty, "Failed To Update");
+                return View(updateMemberViewModel);
+            }
+
+            var result = await _memberService.UpdateMemberAsync(id, updateMemberViewModel, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Failed To Update");
+                return View(updateMemberViewModel);
+            }
+
+            TempData["SuccessMessage"] = "Member Updated Successfully";
+            return RedirectToAction(nameof(Details), new { id = id });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+        {
+            var memberViewModel = await _memberService.GetMemberDetailsAsync(id, ct);
+            if (memberViewModel is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(memberViewModel);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
+        {
+            var result = await _memberService.DeleteMemberAsync(id, ct);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Member Deleted Successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed To Delete Member";
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

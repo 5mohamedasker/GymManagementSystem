@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GymManagementSystem.Configurations
+namespace GymManagementSystem.Data.Configurations
 {
     public class GymUserConfigurations<TUser> : IEntityTypeConfiguration<TUser> where TUser : GymUser
     {

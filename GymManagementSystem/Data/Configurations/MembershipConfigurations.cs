@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Reflection.Emit;
 
-namespace GymManagementSystem.Configurations
+namespace GymManagementSystem.Data.Configurations
 {
     public class MembershipConfigurations : IEntityTypeConfiguration<Membership>
     {

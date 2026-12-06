@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Numerics;
 
-namespace GymManagementSystem.Configurations
+namespace GymManagementSystem.Data.Configurations
 {
     public class PlanConfigurations : IEntityTypeConfiguration<Plan>
     {
@@ -16,6 +16,8 @@ namespace GymManagementSystem.Configurations
                     "CK_DurationDaysConstraints",
                     "DurationDays Between 1 and 365")
                 );
+            builder.Property(p => p.Price)
+                .HasPrecision(18, 2);
         }
     }
 }

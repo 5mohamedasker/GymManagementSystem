@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GymManagementSystem.Configurations
+namespace GymManagementSystem.Data.Configurations
 {
     public class MemberConfigurations : GymUserConfigurations<Member>, IEntityTypeConfiguration<Member>
     {

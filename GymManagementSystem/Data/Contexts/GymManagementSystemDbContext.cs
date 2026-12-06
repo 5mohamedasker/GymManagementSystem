@@ -4,7 +4,7 @@ using System.Numerics;
 using System.Reflection;
 using static System.Collections.Specialized.BitVector32;
 
-namespace GymManagementSystem.Contexts
+namespace GymManagementSystem.Data.Contexts
 {
     public class GymManagementSystemDbContext : DbContext
     {

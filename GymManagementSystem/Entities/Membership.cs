@@ -11,11 +11,11 @@ namespace GymManagementSystem.Entities
         public Member Member { get; set; }
 
 
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
 
-        public string Status => StartDate > DateTime.Now ? "Upcoming"
-                              : EndDate > DateTime.Now ? "Active"
+        public string Status => StartDate > DateOnly.FromDateTime(DateTime.Today)? "Upcoming"
+                              : EndDate > DateOnly.FromDateTime(DateTime.Today)? "Active"
                               : "Expired";
     }
 }

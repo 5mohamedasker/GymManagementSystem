@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.Contexts;
+﻿using GymManagementSystem.Data.Contexts;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Classes;
 using GymManagementSystem.Repositories.Interfaces;
